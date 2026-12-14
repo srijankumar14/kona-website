@@ -1,0 +1,84 @@
+{%- comment -%}
+  A world page (Shopify collection), opened by clicking a world card on the home page.
+  Built from the world card's own parts: its colours, illustration, ages badge and stats.
+  Lists the world's products when there are any; until then invites families to the waitlist.
+{%- endcomment -%}
+{%- liquid
+  capture d
+    render 'kona-world-defaults', handle: collection.handle
+  endcapture
+  assign d = d | strip | split: '|'
+  assign m = collection.metafields.kona
+  assign color = m.color.value | default: d[0]
+  assign ink = m.ink.value | default: d[1]
+  assign paper = m.paper.value | default: d[2]
+  assign paper_deep = m.paper_deep.value | default: d[3]
+  assign ages = m.ages.value | default: d[4]
+  assign pieces = m.pieces.value | default: d[5]
+  assign characters = m.characters.value | default: d[6]
+  assign art_asset = d[7]
+-%}
+<section id="world" class="kona-world-page vibe-modern" style="--w-color:{{ color }};--w-ink:{{ ink }};--w-paper:{{ paper }};--w-paper-deep:{{ paper_deep }}">
+  <div class="kona-world-page__hero">
+    <div>
+      <a class="kona-world-page__back" href="{{ routes.root_url }}#worlds">← {{ section.settings.back_label | escape }}</a>
+      <div>
+        {%- if ages != blank -%}
+          <span class="kona-world-card__badge" style="position:static;display:inline-flex"><span class="kona-world-card__badge-ages">Ages {{ ages | escape }}</span></span>
+        {%- endif -%}
+      </div>
+      <h1 class="kona-world-page__title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="kona-world-page__tag kona-rte">{{ collection.description }}</div>
+      {%- endif -%}
+      {%- if pieces != blank or characters != blank -%}
+        <div class="kona-world-card__stats">
+          <div class="stat"><span class="stat-num">{{ pieces }}</span><span class="stat-lbl">pieces</span></div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-num">{{ characters }}</span><span class="stat-lbl">characters</span></div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-lbl">little world</span></div>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="kona-world-page__art">
+      {%- if collection.image != blank -%}
+        {{ collection.image | image_url: width: 1200 | image_tag: alt: collection.title, loading: 'eager', widths: '600, 900, 1200', sizes: '(min-width: 860px) 50vw, 100vw' }}
+      {%- elsif art_asset != blank -%}
+        <img src="{{ art_asset | asset_url }}" alt="{{ collection.title | escape }}">
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- paginate collection.products by 12 -%}
+    {%- if collection.products_count > 0 -%}
+      <div class="kona-world-page__grid">
+        {%- for product in collection.products -%}
+          {%- render 'kona-product-card', product: product -%}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="kona-pagination" aria-label="Pages">{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {%- else -%}
+      <div class="kona-world-page__empty">
+        <h2>{{ section.settings.empty_title | escape }}</h2>
+        <p>{{ section.settings.empty_text | escape }}</p>
+        <a href="#waitlist" class="kona-btn kona-btn--cream">{{ section.settings.empty_button | escape }}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Kona world page",
+  "settings": [
+    { "type": "paragraph", "content": "Colours, ages and stats come from the world's collection handle (animal-kingdom, magical-creatures, dinosaurs, vehicles). Override them with collection metafields kona.color, kona.ink, kona.paper, kona.paper_deep, kona.ages, kona.pieces, kona.characters." },
+    { "type": "text", "id": "back_label", "label": "Back link", "default": "All worlds" },
+    { "type": "text", "id": "empty_title", "label": "Title before products are added", "default": "This world is almost ready." },
+    { "type": "text", "id": "empty_text", "label": "Text before products are added", "default": "Join the waitlist and you'll be first to know when it opens." },
+    { "type": "text", "id": "empty_button", "label": "Button before products are added", "default": "Join the waitlist" }
+  ]
+}
+{% endschema %}

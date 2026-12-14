@@ -1,0 +1,16 @@
+<section class="kona-page vibe-modern">
+  <div class="kona-page__inner">
+    <div class="kona-page__header"><h1 class="kona-page__title">All worlds</h1></div>
+    <div class="kona-world-page__grid">
+      {%- for c in collections -%}
+        <a href="{{ c.url }}" class="kona-product-card">
+          <div class="kona-product-card__img">{%- if c.image -%}{{ c.image | image_url: width: 600 | image_tag: alt: c.title, loading: 'lazy' }}{%- endif -%}</div>
+          <div class="kona-product-card__body"><h3 class="kona-product-card__title">{{ c.title | escape }}</h3></div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

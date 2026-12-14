@@ -1,0 +1,27 @@
+<section class="kona-page vibe-modern">
+  <div class="kona-page__inner">
+    <div class="kona-page__header"><h1 class="kona-page__title">Your cart</h1></div>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" data-kona-saving="Updating…">
+        {%- for item in cart.items -%}
+          <div class="kona-cart__row">
+            <div>{%- if item.image -%}{{ item.image | image_url: width: 192 | image_tag: alt: item.title, loading: 'lazy' }}{%- endif -%}</div>
+            <div><a href="{{ item.url }}"><strong>{{ item.product.title | escape }}</strong></a>{% unless item.product.has_only_default_variant %}<br>{{ item.variant.title | escape }}{% endunless %}</div>
+            <label><span class="kona-visually-hidden">Quantity for {{ item.title | escape }}</span><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" max="20"></label>
+            <div>{{ item.final_line_price | money }}</div>
+          </div>
+        {%- endfor -%}
+        <div class="kona-cart__total">
+          <span>Total {{ cart.total_price | money_with_currency }}</span>
+          <button type="submit" name="update" class="kona-btn kona-btn--outline-ink">Update</button>
+          <button type="submit" name="checkout" class="kona-btn kona-btn--cream">Check out</button>
+        </div>
+      </form>
+    {%- else -%}
+      <p class="kona-page__sub">Your cart is empty. <a href="{{ routes.root_url }}#worlds"><strong>Pick a world.</strong></a></p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

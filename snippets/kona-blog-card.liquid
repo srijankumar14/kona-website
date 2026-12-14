@@ -1,0 +1,35 @@
+{%- comment -%}
+  One "From the workshop" card, as on the original site.
+  Params: href, tag, title, lede, date, read_time, i (0-based position; picks the colours and drawing)
+{%- endcomment -%}
+{%- liquid
+  assign slot = i | modulo: 3
+  case slot
+    when 0
+      assign c = '#F5B731,#3B2709,#FFE8B5,#F7CE7A' | split: ','
+    when 1
+      assign c = '#0F8B6E,#06392E,#CFEFE3,#8DD1B8' | split: ','
+    else
+      assign c = '#E85D3A,#4A1409,#FFD5C1,#F79679' | split: ','
+  endcase
+-%}
+<a href="{{ href }}" class="kona-blog-card" style="--b-color:{{ c[0] }};--b-ink:{{ c[1] }};--b-paper:{{ c[2] }};--b-paper-deep:{{ c[3] }};--b-i:{{ i }}">
+  <div class="kona-blog-card__art">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', style: 'width:100%;height:100%;object-fit:cover;display:block' }}
+    {%- else -%}
+      {%- case slot -%}
+        {%- when 0 -%}{%- render 'kona-blog-art-1' -%}
+        {%- when 1 -%}{%- render 'kona-blog-art-2' -%}
+        {%- else -%}{%- render 'kona-blog-art-3' -%}
+      {%- endcase -%}
+    {%- endif -%}
+    <div class="kona-blog-card__badge"><span class="kona-blog-card__badge-tag">{{ tag | escape }}</span></div>
+    <div class="kona-blog-card__peek">Read the story<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  </div>
+  <div class="kona-blog-card__body">
+    <h3 class="kona-blog-card__title">{{ title | escape }}</h3>
+    <p class="kona-blog-card__lede">{{ lede | escape }}</p>
+    <div class="kona-blog-card__meta"><span>{{ date | escape }}</span><span class="kona-blog-card__dot">·</span><span>{{ read_time | escape }} read</span></div>
+  </div>
+</a>

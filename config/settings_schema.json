@@ -1,0 +1,40 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Kona",
+    "theme_version": "1.0.0",
+    "theme_author": "Kona",
+    "theme_documentation_url": "https://github.com/srijankumar14/kona-website",
+    "theme_support_url": "https://github.com/srijankumar14/kona-website"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Leave empty to use the Kona logo that ships with the theme."
+      },
+      {
+        "type": "text",
+        "id": "home_title",
+        "label": "Home page title",
+        "default": "Kona \u00b7 Little worlds for little hands"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Image shown when the site is shared",
+        "info": "Used for WhatsApp, Instagram and other link previews."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_password_login",
+        "label": "Show a store password box on the pre-launch page",
+        "info": "Adds a small 'Store owner?' line under the footer so testers can enter the store password. You can always preview the store from your Shopify admin without it.",
+        "default": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+{%- comment -%} Waitlist: markup and classes as on the original site; the form now saves to Shopify. {%- endcomment -%}
+<section id="waitlist" class="kona-waitlist vibe-modern">
+  <div class="kona-waitlist__inner">
+    <div class="kona-waitlist__left">
+      <span class="kona-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      <h2 class="kona-waitlist__headline">{{ section.settings.headline_1 | escape }}<br><span class="kona-waitlist__headline-accent">{{ section.settings.headline_2 | escape }}</span></h2>
+      <p class="kona-waitlist__sub">{{ section.settings.sub | escape }}</p>
+    </div>
+    <div class="kona-waitlist__right">
+      {%- liquid
+        assign form_id = 'kona-waitlist-' | append: section.id
+        assign extra_tag = ''
+        if template.name == 'collection' and collection.handle != blank
+          assign extra_tag = 'world-' | append: collection.handle
+        endif
+        render 'kona-waitlist-form', form_id: form_id, s: section.settings, extra_tag: extra_tag
+      -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kona waitlist",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "06 · First dibs" },
+    { "type": "text", "id": "headline_1", "label": "Headline, line 1", "default": "We're almost ready." },
+    { "type": "text", "id": "headline_2", "label": "Headline, line 2 (accent)", "default": "Are you?" },
+    { "type": "text", "id": "sub", "label": "Subtitle", "default": "Waitlist families get early access." },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Your email" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "you@home.com" },
+    { "type": "text", "id": "age_label", "label": "Age label", "default": "Your child's age" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Join the waitlist" },
+    { "type": "text", "id": "saving_label", "label": "Button while saving", "default": "Saving your spot…" },
+    { "type": "text", "id": "legal", "label": "Small print", "default": "No spam. Unsubscribe anytime. Just Kona, when we have news." },
+    { "type": "text", "id": "success_title", "label": "Thank-you title", "default": "You're in." },
+    { "type": "textarea", "id": "success_text", "label": "Thank-you message", "default": "We've saved your corner. You'll hear from us when Kona is ready — and not a minute before." },
+    { "type": "text", "id": "success_sig", "label": "Thank-you sign-off", "default": "— Anika & team" }
+  ],
+  "presets": [{ "name": "Kona waitlist" }]
+}
+{% endschema %}

@@ -1,0 +1,48 @@
+{%- comment -%}
+  Waitlist form. Posts to Shopify's own customer form: the email is saved to
+  Customers with email marketing consent and tagged "waitlist", plus the child's
+  age range (and the world, when given) as tags. Shopify protects the form; turn on
+  hCaptcha in Online Store > Preferences > Spam protection.
+  Params: form_id, s (section settings), extra_tag (optional, e.g. world-dinosaurs)
+{%- endcomment -%}
+{%- liquid
+  assign base_tag = 'waitlist'
+  if extra_tag != blank
+    assign base_tag = base_tag | append: ',' | append: extra_tag
+  endif
+  assign ages = 'Under 3|under-3,3–4|3-4,5–6|5-6,7–8|7-8,9+|9-plus' | split: ','
+-%}
+{%- form 'customer', id: form_id, class: 'kona-form-shell', data-kona-saving: s.saving_label -%}
+  {%- if form.posted_successfully? -%}
+    <div class="kona-waitlist__success" role="status" tabindex="-1">
+      <div class="kona-waitlist__success-star"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 L24 16 L37 20 L24 24 L20 37 L16 24 L3 20 L16 16 Z" fill="#F5B731"></path></svg></div>
+      <h3>{{ s.success_title | escape }}</h3>
+      <p>{{ s.success_text | escape }}</p>
+      <p class="kona-waitlist__success-sig">{{ s.success_sig | escape }}</p>
+    </div>
+  {%- else -%}
+    <div class="kona-waitlist__form">
+      <label class="kona-field">
+        <span class="kona-field__label">{{ s.email_label | escape }}</span>
+        <input type="email" name="contact[email]" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="{{ s.email_placeholder | escape }}" value="{{ form.email | escape }}"{% if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %}>
+      </label>
+      <label class="kona-field">
+        <span class="kona-field__label">{{ s.age_label | escape }} <em>(optional)</em></span>
+        <select name="contact[tags]">
+          <option value="{{ base_tag }}" selected>Select an age</option>
+          {%- for pair in ages -%}
+            {%- assign parts = pair | split: '|' -%}
+            <option value="{{ base_tag }},age-{{ parts[1] }}">{{ parts[0] }}</option>
+          {%- endfor -%}
+        </select>
+      </label>
+      {%- if form.errors -%}
+        <p class="kona-waitlist__error" id="{{ form_id }}-error" role="alert">
+          {%- if form.errors contains 'email' -%}Please check your email address and try again.{%- else -%}Something went wrong. Please try again in a moment.{%- endif -%}
+        </p>
+      {%- endif -%}
+      <button type="submit" class="kona-btn kona-btn--cream kona-btn--full"><span data-label>{{ s.button_label | escape }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <p class="kona-waitlist__legal">{{ s.legal | escape }}</p>
+    </div>
+  {%- endif -%}
+{%- endform -%}

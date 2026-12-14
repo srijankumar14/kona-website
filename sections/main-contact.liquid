@@ -1,0 +1,39 @@
+{%- comment -%}
+  Contact page. Uses Shopify's own contact form, which emails the store's sender
+  address. Turn on hCaptcha in Online Store > Preferences > Spam protection.
+{%- endcomment -%}
+<section class="kona-page vibe-modern">
+  <div class="kona-page__inner kona-page__inner--narrow">
+    <div class="kona-page__header">
+      <span class="kona-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      <h1 class="kona-page__title">{{ page.title | escape }}</h1>
+      {%- if page.content != blank -%}<div class="kona-rte">{{ page.content }}</div>{%- endif -%}
+    </div>
+    {%- form 'contact', id: 'kona-contact', class: 'kona-contact-form', data-kona-saving: 'Sending…' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="kona-notice" role="status">{{ section.settings.success | escape }}</div>
+      {%- else -%}
+        {%- if form.errors -%}
+          <div class="kona-notice kona-notice--error" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <label class="kona-field"><span class="kona-field__label">Your name</span>
+          <input type="text" name="contact[name]" autocomplete="name" maxlength="120" value="{{ form.name | escape }}"></label>
+        <label class="kona-field"><span class="kona-field__label">Your email</span>
+          <input type="email" name="contact[email]" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" value="{{ form.email | escape }}"></label>
+        <label class="kona-field"><span class="kona-field__label">Message</span>
+          <textarea name="contact[body]" required maxlength="5000">{{ form.body | escape }}</textarea></label>
+        <button type="submit" class="kona-btn kona-btn--cream"><span data-label>{{ section.settings.button | escape }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Say hello" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Send message" },
+    { "type": "text", "id": "success", "label": "Thank-you message", "default": "Thanks for writing. We'll get back to you soon." }
+  ]
+}
+{% endschema %}

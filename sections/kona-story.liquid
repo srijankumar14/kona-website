@@ -1,0 +1,69 @@
+{%- comment -%} The Kona story and founder letter. Markup and classes as on the original site. {%- endcomment -%}
+<section id="story" class="kona-story vibe-modern">
+  <div class="kona-corner-mark" aria-hidden="true"><img src="{{ 'kona-logo.png' | asset_url }}" alt=""></div>
+
+  <div class="kona-story__why">
+    <div class="kona-story__why-left">
+      <span class="kona-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      <h2 class="kona-story__headline">{{ section.settings.headline_1 | escape }}<br><span class="kona-story__headline-accent">{{ section.settings.headline_2 | escape }}</span></h2>
+      <div class="kona-story__why-copy">
+        {{ section.settings.copy }}
+        <p class="kona-story__why-kicker">{{ section.settings.kicker | escape }}</p>
+      </div>
+    </div>
+    <div class="kona-story__why-right" aria-hidden="true">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: class: 'kona-story__why-img', alt: section.settings.image.alt, loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'child-drawing.png' | asset_url }}" alt="A child drawing in their corner" class="kona-story__why-img" loading="lazy">
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="kona-story__part kona-story__part--founder">
+    <div class="kona-story__letter">
+      <span class="kona-eyebrow kona-eyebrow--ink">{{ section.settings.letter_eyebrow | escape }}</span>
+      <div class="kona-story__letter-body">
+        <div class="kona-story__photo" aria-hidden="true">
+          {%- if section.settings.portrait != blank -%}
+            {{ section.settings.portrait | image_url: width: 400 | image_tag: alt: '', loading: 'lazy', style: 'width:100%;height:100%;object-fit:cover' }}
+          {%- else -%}
+            <div class="kona-story__photo-placeholder"><span>founder</span><span>portrait</span></div>
+          {%- endif -%}
+        </div>
+        {%- for block in section.blocks -%}
+          <p{% if block.settings.emphasis %} class="kona-story__letter-emph"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+        {%- endfor -%}
+      </div>
+      <div class="kona-story__signature">
+        <span class="kona-story__signature-name">{{ section.settings.signature_name | escape }}</span>
+        <span class="kona-story__signature-role">{{ section.settings.signature_role | escape }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kona story",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "03 · THE KONA STORY" },
+    { "type": "text", "id": "headline_1", "label": "Headline, line 1", "default": "Kona means" },
+    { "type": "text", "id": "headline_2", "label": "Headline, line 2 (accent)", "default": "a little corner." },
+    { "type": "richtext", "id": "copy", "label": "Story", "default": "<p>A safe, intimate space where imagination begins. The small world children naturally build behind the sofa, under the staircase, in that one spot in the house that was entirely <em>theirs</em>.</p><p>Kona is built on a simple belief: that corner — that feeling — deserves a toy worthy of it. Not something that breaks in two days. Not something they forget by tomorrow. Something that plays with them the way they play with it.</p>" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "From tiny corners, limitless worlds." },
+    { "type": "image_picker", "id": "image", "label": "Illustration", "info": "Optional. Leave empty to use the original illustration." },
+    { "type": "text", "id": "letter_eyebrow", "label": "Letter eyebrow", "default": "A note from the founder" },
+    { "type": "image_picker", "id": "portrait", "label": "Founder portrait", "info": "Optional. Until one is added, the placeholder shows, as today." },
+    { "type": "text", "id": "signature_name", "label": "Signature name", "default": "Anika" },
+    { "type": "text", "id": "signature_role", "label": "Signature role", "default": "Founder, Kona" }
+  ],
+  "blocks": [
+    { "type": "paragraph", "name": "Letter paragraph", "settings": [
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "checkbox", "id": "emphasis", "label": "Show in the large emphasis style", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "Kona story" }]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{%- comment -%}
+  Sticky nav, same markup and classes as the original site.
+  On the home page links stay in-page (#worlds); on other pages they point back home.
+{%- endcomment -%}
+{%- liquid
+  if template.name == 'index' or request.page_type == 'password'
+    assign home = ''
+  else
+    assign home = routes.root_url
+  endif
+  assign menu = linklists[section.settings.menu]
+-%}
+<nav class="kona-nav  vibe-modern" aria-label="Main">
+  <a href="{% if home == '' %}#top{% else %}{{ routes.root_url }}{% endif %}" class="kona-nav__logo" aria-label="{{ shop.name | escape }} home">
+    {%- if settings.logo != blank -%}
+      {{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, loading: 'eager' }}
+    {%- else -%}
+      <img src="{{ 'kona-logo.png' | asset_url }}" alt="{{ shop.name | escape }}">
+    {%- endif -%}
+  </a>
+  <div class="kona-nav__links">
+    {%- if menu.links.size > 0 -%}
+      {%- for link in menu.links -%}
+        {%- liquid
+          assign href = link.url
+          if href contains '#' and home != ''
+            assign first = href | slice: 0
+            if first == '#'
+              assign href = home | append: href
+            endif
+          endif
+        -%}
+        <a href="{{ href }}">{{ link.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ home }}#worlds">{{ section.settings.link_1_label | escape }}</a>
+      <a href="{{ home }}#play" data-fallback="#{{ section.settings.how_fallback }}">{{ section.settings.link_2_label | escape }}</a>
+      <a href="{{ home }}#story">{{ section.settings.link_3_label | escape }}</a>
+    {%- endif -%}
+  </div>
+  <a href="{{ home }}#waitlist" class="kona-nav__cta">
+    {{- section.settings.cta_label | escape -}}
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </a>
+</nav>
+
+{% schema %}
+{
+  "name": "Kona nav",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. Leave empty to use the three links below." },
+    { "type": "text", "id": "link_1_label", "label": "Link 1 (to the worlds)", "default": "Our Toys" },
+    { "type": "text", "id": "link_2_label", "label": "Link 2 (to How it works)", "default": "How It Works" },
+    { "type": "select", "id": "how_fallback", "label": "If the How it works section is switched off, link 2 goes to", "options": [
+      { "value": "worlds", "label": "The worlds" },
+      { "value": "story", "label": "Our story" },
+      { "value": "promise", "label": "The Kona promise" }
+    ], "default": "worlds" },
+    { "type": "text", "id": "link_3_label", "label": "Link 3 (to our story)", "default": "Our Story" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Join the waitlist" }
+  ]
+}
+{% endschema %}

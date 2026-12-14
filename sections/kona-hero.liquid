@@ -1,0 +1,58 @@
+{%- comment -%} Hero: full-bleed video behind big type. Markup and classes as on the original site. {%- endcomment -%}
+<section id="top" class="kona-hero kona-hero--fullbleed vibe-modern">
+  <div class="kona-hero__video-wrap">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'kona-hero__video', image_size: '1920x' }}
+    {%- else -%}
+      <video class="kona-hero__video" src="{{ 'hero-video.mp4' | asset_url }}" autoplay muted loop playsinline></video>
+    {%- endif -%}
+    <div class="kona-hero__tint"></div>
+    <div class="kona-hero__vignette"></div>
+  </div>
+
+  <div class="kona-hero__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="kona-hero__eyebrow"><span class="kona-hero__dot"></span><span>{{ section.settings.eyebrow | escape }}</span></div>
+    {%- endif -%}
+
+    <h1 class="kona-hero__title">
+      <span class="kona-hero__title-line-1" style="font-family:&quot;Instrument Serif&quot;">{{ section.settings.title_1 | escape }}</span>
+      <span class="kona-hero__title-line-2" style="font-weight:300">{{ section.settings.title_2 | escape }}</span>
+    </h1>
+
+    <p class="kona-hero__lede">{{ section.settings.lede_1 | escape }}<br><em>{{ section.settings.lede_2 | escape }}</em></p>
+
+    <div class="kona-hero__actions">
+      <a href="#waitlist" class="kona-btn kona-btn--cream">
+        {{- section.settings.primary_label | escape -}}
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <a href="#worlds" class="kona-btn kona-btn--ghost">{{ section.settings.secondary_label | escape }}</a>
+    </div>
+
+    <div class="kona-hero__scroll-hint">
+      <span>scroll</span>
+      <svg width="10" height="22" viewBox="0 0 10 22" fill="none" aria-hidden="true"><path d="M5 2v16M1.5 14.5L5 18l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </div>
+  </div>
+
+  <svg class="kona-hero__star kona-hero__star--a" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#F5B731"></path></svg>
+  <svg class="kona-hero__star kona-hero__star--b" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#FFE9A8"></path></svg>
+</section>
+
+{% schema %}
+{
+  "name": "Kona hero",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Background video", "info": "Optional. Upload in Content > Files. Leave empty to use the original hero video." },
+    { "type": "text", "id": "eyebrow", "label": "Launch line", "default": "Launching Summer 2026" },
+    { "type": "text", "id": "title_1", "label": "Title, line 1", "default": "little worlds" },
+    { "type": "text", "id": "title_2", "label": "Title, line 2", "default": "for little hands" },
+    { "type": "text", "id": "lede_1", "label": "Lede, line 1", "default": "Every piece has a place." },
+    { "type": "text", "id": "lede_2", "label": "Lede, line 2 (italic)", "default": "The last one has a heartbeat." },
+    { "type": "text", "id": "primary_label", "label": "Main button (goes to the waitlist)", "default": "Join the waitlist" },
+    { "type": "text", "id": "secondary_label", "label": "Second button (goes to the worlds)", "default": "Peek inside" }
+  ],
+  "presets": [{ "name": "Kona hero" }]
+}
+{% endschema %}

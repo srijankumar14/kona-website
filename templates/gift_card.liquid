@@ -1,0 +1,29 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Your gift card · {{ shop.name | escape }}</title>
+{{ 'kona-styles.css' | asset_url | stylesheet_tag }}
+{{ 'kona-shopify.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body class="vibe-modern">
+  <div class="kona-app vibe-modern">
+    <section class="kona-page vibe-modern">
+      <div class="kona-page__inner kona-page__inner--narrow">
+        <span class="kona-eyebrow">Gift card</span>
+        <h1 class="kona-page__title">{{ gift_card.initial_value | money }} to spend at {{ shop.name | escape }}</h1>
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="kona-page__sub">This gift card can no longer be used.</p>
+        {%- else -%}
+          <p class="kona-page__sub">Balance: {{ gift_card.balance | money }}</p>
+          <p class="kona-page__sub">Code: <strong>{{ gift_card.code | format_code }}</strong></p>
+          <p style="margin-top:28px"><a href="{{ shop.url }}" class="kona-btn kona-btn--cream">Start shopping</a></p>
+        {%- endif -%}
+      </div>
+    </section>
+  </div>
+</body>
+</html>

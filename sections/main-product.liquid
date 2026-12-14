@@ -1,0 +1,42 @@
+<section class="kona-page vibe-modern">
+  <div class="kona-page__inner">
+    <div class="kona-product">
+      <div class="kona-product__media">
+        {%- for media in product.media limit: 6 -%}
+          {%- if media.media_type == 'image' -%}
+            {{ media | image_url: width: 1200 | image_tag: alt: media.alt, loading: 'lazy', widths: '600, 900, 1200', sizes: '(min-width: 860px) 55vw, 100vw' }}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div>
+        {%- if collection -%}<a class="kona-world-page__back" href="{{ collection.url }}">← {{ collection.title | escape }}</a>{%- endif -%}
+        <h1 class="kona-page__title">{{ product.title | escape }}</h1>
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        <p class="kona-product__price">{{ variant.price | money }}</p>
+        {%- form 'product', product, data-kona-saving: 'Adding…' -%}
+          {%- if product.has_only_default_variant -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+          {%- else -%}
+            <label class="kona-field"><span class="kona-field__label">Option</span>
+              <select name="id">
+                {%- for v in product.variants -%}
+                  <option value="{{ v.id }}"{% if v == variant %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }} · {{ v.price | money }}</option>
+                {%- endfor -%}
+              </select></label>
+          {%- endif -%}
+          <label class="kona-field"><span class="kona-field__label">Quantity</span>
+            <input type="number" name="quantity" value="1" min="1" max="20"></label>
+          {%- if product.available -%}
+            <button type="submit" class="kona-btn kona-btn--cream"><span data-label>Add to cart</span></button>
+          {%- else -%}
+            <a href="{{ routes.root_url }}#waitlist" class="kona-btn kona-btn--cream">Join the waitlist</a>
+          {%- endif -%}
+        {%- endform -%}
+        <div class="kona-rte" style="margin-top:32px">{{ product.description }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Product", "settings": [] }
+{% endschema %}

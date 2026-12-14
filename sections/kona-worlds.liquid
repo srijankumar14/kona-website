@@ -1,0 +1,110 @@
+{%- comment -%}
+  Explore our worlds. One block per world; markup and classes as on the original site.
+  Clicking a card opens that world's collection page. Before the collections exist
+  (or on the pre-launch password page) the card takes the visitor to the waitlist.
+{%- endcomment -%}
+<section id="worlds" class="kona-worlds vibe-modern style-pinned">
+  <div class="kona-corner-mark" aria-hidden="true"><img src="{{ 'kona-logo.png' | asset_url }}" alt=""></div>
+  <div class="kona-worlds__header">
+    <span class="kona-eyebrow kona-eyebrow--light">{{ section.settings.eyebrow | escape }}</span>
+    <h2 class="kona-worlds__headline">{{ section.settings.headline | escape }}</h2>
+    <p class="kona-worlds__sub">{{ section.settings.sub_1 | escape }}<br>{{ section.settings.sub_2 | escape }}</p>
+  </div>
+
+  <div class="kona-worlds__grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign w = block.settings
+        assign world_collection = w.collection
+        if world_collection == blank and w.handle != blank
+          assign world_collection = collections[w.handle]
+        endif
+        assign href = '#waitlist'
+        if request.page_type != 'password' and world_collection.id != blank
+          assign href = world_collection.url
+        endif
+        assign n = forloop.index | prepend: '0' | slice: -2, 2
+        if w.image != blank
+          capture art
+            echo w.image | image_url: width: 900 | image_tag: alt: w.name, loading: 'lazy', widths: '450, 600, 900', sizes: '(min-width: 990px) 25vw, 90vw', style: 'width:100%;height:100%;object-fit:cover;object-position:center top;display:block'
+          endcapture
+        else
+          assign art_url = w.art_asset | asset_url
+          assign art_alt = w.name | escape
+          capture art
+            echo '<img src="' | append: art_url | append: '" alt="' | append: art_alt | append: '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block">'
+          endcapture
+        endif
+      -%}
+      <a href="{{ href }}" class="kona-world-card" style="--w-color:{{ w.color }};--w-ink:{{ w.ink }};--w-paper:{{ w.paper }};--w-paper-deep:{{ w.paper_deep }};--w-i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <div class="kona-world-card__art">
+          {{ art }}
+          <div class="kona-world-card__badge">
+            <span class="kona-world-card__badge-n">{{ n }}</span><span class="kona-world-card__badge-dot"></span><span class="kona-world-card__badge-ages">Ages {{ w.ages | escape }}</span>
+          </div>
+          <div class="kona-world-card__curl" aria-hidden="true">
+            <div class="kona-world-card__curl-front">{{ art }}</div>
+            <div class="kona-world-card__curl-back">
+              <div class="kona-world-card__curl-back-inner">
+                <span class="curl-eyebrow">Open {{ w.name | escape }}</span>
+                <span class="curl-arrow"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M8 18h20M20 10l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="kona-world-card__peek">Peek inside<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        </div>
+        <div class="kona-world-card__body">
+          <h3 class="kona-world-card__name">{{ w.name | escape }}</h3>
+          <p class="kona-world-card__tag">{{ w.tagline | escape }}</p>
+          <div class="kona-world-card__stats">
+            <div class="stat"><span class="stat-num">{{ w.pieces }}</span><span class="stat-lbl">pieces</span></div>
+            <div class="stat-div"></div>
+            <div class="stat"><span class="stat-num">{{ w.characters }}</span><span class="stat-lbl">characters</span></div>
+            <div class="stat-div"></div>
+            <div class="stat"><span class="stat-num">1</span><span class="stat-lbl">little world</span></div>
+          </div>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kona worlds",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "02 · EXPLORE OUR WORLDS" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "Pick a world." },
+    { "type": "text", "id": "sub_1", "label": "Subtitle, line 1", "default": "Four universes. One for every child." },
+    { "type": "text", "id": "sub_2", "label": "Subtitle, line 2", "default": "Start where their eyes light up first." }
+  ],
+  "blocks": [
+    {
+      "type": "world",
+      "name": "World",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "New world" },
+        { "type": "collection", "id": "collection", "label": "Collection this card opens", "info": "Leave empty to use the handle below." },
+        { "type": "text", "id": "handle", "label": "Collection handle", "info": "Used when no collection is picked, e.g. animal-kingdom. Until it exists, the card goes to the waitlist." },
+        { "type": "text", "id": "ages", "label": "Ages", "default": "3–8" },
+        { "type": "text", "id": "tagline", "label": "Tagline" },
+        { "type": "number", "id": "pieces", "label": "Pieces", "default": 24 },
+        { "type": "number", "id": "characters", "label": "Characters", "default": 6 },
+        { "type": "image_picker", "id": "image", "label": "Illustration", "info": "Optional. Leave empty to use the original illustration." },
+        { "type": "select", "id": "art_asset", "label": "Original illustration", "options": [
+          { "value": "world-animals.png", "label": "Animal Kingdom" },
+          { "value": "world-magical.png", "label": "Magical Creatures" },
+          { "value": "world-dinos.png", "label": "Dinosaurs" },
+          { "value": "world-vehicles.png", "label": "Vehicles" }
+        ], "default": "world-animals.png" },
+        { "type": "color", "id": "color", "label": "Colour", "default": "#F5B731" },
+        { "type": "color", "id": "ink", "label": "Ink", "default": "#3B2709" },
+        { "type": "color", "id": "paper", "label": "Paper", "default": "#FFE8B5" },
+        { "type": "color", "id": "paper_deep", "label": "Paper, deep", "default": "#F7CE7A" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Kona worlds" }]
+}
+{% endschema %}

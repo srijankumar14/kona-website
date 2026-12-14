@@ -1,0 +1,12 @@
+{%- comment -%}
+  Default look for each world page, keyed by collection handle, taken from the
+  original site's world cards. Output: "color|ink|paper|paper_deep|ages|pieces|characters|art"
+  A collection can override any of these with metafields in the "kona" namespace.
+{%- endcomment -%}
+{%- case handle -%}
+  {%- when 'animal-kingdom', 'animals' -%}#F5B731|#3B2709|#FFE8B5|#F7CE7A|3–6|24|6|world-animals.png
+  {%- when 'magical-creatures', 'magical' -%}#8B5CF6|#261449|#EDE0FF|#C9ADEF|3–8|32|8|world-magical.png
+  {%- when 'dinosaurs', 'dinos' -%}#0F8B6E|#06392E|#CFEFE3|#8DD1B8|3–8|40|5|world-dinos.png
+  {%- when 'vehicles' -%}#E85D3A|#4A1409|#FFD5C1|#F79679|6–8|48|9|world-vehicles.png
+  {%- else -%}#F5B731|#3B2709|#FFE8B5|#F7CE7A|||| 
+{%- endcase -%}

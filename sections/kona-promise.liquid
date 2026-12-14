@@ -1,0 +1,57 @@
+{%- comment -%} The Kona promise. Markup and classes as on the original site; one block per promise. {%- endcomment -%}
+<section id="promise" class="kona-promise vibe-modern">
+  <div class="kona-corner-mark" aria-hidden="true"><img src="{{ 'kona-logo.png' | asset_url }}" alt=""></div>
+  <div class="kona-promise__layout">
+    <div class="kona-promise__left">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'kona-promise__img', alt: section.settings.image.alt, loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'promise-clean.png' | asset_url }}" alt="A child playing with toys" class="kona-promise__img" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div class="kona-promise__right">
+      <span class="kona-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      <h2 class="kona-promise__headline">{{ section.settings.headline_1 | escape }}<br>{{ section.settings.headline_2 | escape }}</h2>
+      <p class="kona-promise__sub">{{ section.settings.sub | escape }}</p>
+      <ol class="kona-promise__list">
+        {%- for block in section.blocks -%}
+          <li class="kona-promise__item" {{ block.shopify_attributes }}>
+            <div class="kona-promise__item-badge" style="--p-color:{{ block.settings.color }}">
+              {%- render 'kona-promise-icon', icon: block.settings.icon, color: block.settings.color -%}
+            </div>
+            <div class="kona-promise__item-body">
+              <div class="kona-promise__item-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div>
+              <h3 class="kona-promise__item-title">{{ block.settings.title | escape }}</h3>
+              <p class="kona-promise__item-detail">{{ block.settings.detail | escape }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kona promise",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Illustration", "info": "Optional. Leave empty to use the original illustration." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "04 · Our word on it" },
+    { "type": "text", "id": "headline_1", "label": "Headline, line 1", "default": "The Kona" },
+    { "type": "text", "id": "headline_2", "label": "Headline, line 2", "default": "Promise" },
+    { "type": "text", "id": "sub", "label": "Subtitle", "default": "Four things we hold ourselves to, every time." }
+  ],
+  "blocks": [
+    { "type": "promise", "name": "Promise", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "detail", "label": "Detail" },
+      { "type": "select", "id": "icon", "label": "Icon", "options": [
+        { "value": "1", "label": "Smile" }, { "value": "2", "label": "Star" }, { "value": "3", "label": "Blocks" }, { "value": "4", "label": "Figure" }
+      ], "default": "1" },
+      { "type": "color", "id": "color", "label": "Colour", "default": "#4A8C6A" }
+    ] }
+  ],
+  "presets": [{ "name": "Kona promise" }]
+}
+{% endschema %}

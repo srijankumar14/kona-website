@@ -1,0 +1,14 @@
+{%- comment -%} A real Shopify article shown as a workshop card. Params: article, i, blog_title, show_image (use the article's own image instead of the drawing) {%- endcomment -%}
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign mins = words | divided_by: 200 | at_least: 1
+  assign read_time = mins | append: ' min'
+  assign tag = article.tags.first | default: blog_title
+  assign lede = article.excerpt_or_content | strip_html | truncatewords: 28
+  assign date = article.published_at | date: '%B %Y'
+  assign img = nil
+  if show_image
+    assign img = article.image
+  endif
+-%}
+{%- render 'kona-blog-card', href: article.url, tag: tag, title: article.title, lede: lede, date: date, read_time: read_time, i: i, image: img -%}

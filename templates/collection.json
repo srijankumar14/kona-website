@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "kona-world",
+      "settings": {}
+    },
+    "waitlist": {
+      "type": "kona-waitlist",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "waitlist"
+  ]
+}

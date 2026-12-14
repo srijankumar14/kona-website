@@ -1,0 +1,56 @@
+{%- comment -%} Footer, markup and classes as on the original site, with working links. {%- endcomment -%}
+<footer class="kona-footer vibe-modern">
+  <div class="kona-footer__top">
+    <div class="kona-footer__mark">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'kona-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" loading="lazy">
+      {%- endif -%}
+    </div>
+    <p class="kona-footer__tagline">{{ section.settings.tagline | escape }}</p>
+  </div>
+  <div class="kona-footer__bottom">
+    <div>© {{ section.settings.copyright_name | escape }} {{ 'now' | date: '%Y' }}</div>
+    <div class="kona-footer__links">
+      {%- if section.settings.instagram_handle != blank -%}
+        {%- assign ig = section.settings.instagram_handle | remove: '@' | strip -%}
+        <a href="https://www.instagram.com/{{ ig | url_encode }}/" target="_blank" rel="noopener noreferrer">Instagram @{{ ig | escape }}</a>
+      {%- endif -%}
+      {%- if request.page_type == 'password' -%}
+        {%- comment -%} Store pages are locked before launch, so Contact opens an email instead. {%- endcomment -%}
+        {%- if section.settings.contact_email != blank -%}
+          <a href="mailto:{{ section.settings.contact_email | escape }}">{{ section.settings.contact_label | escape }}</a>
+        {%- elsif section.settings.instagram_handle != blank -%}
+          <a href="https://www.instagram.com/{{ ig | url_encode }}/" target="_blank" rel="noopener noreferrer">{{ section.settings.contact_label | escape }}</a>
+        {%- endif -%}
+      {%- elsif section.settings.contact_page != blank -%}
+        <a href="{{ section.settings.contact_page.url }}">{{ section.settings.contact_label | escape }}</a>
+      {%- else -%}
+        <a href="{{ pages.contact.url | default: '/pages/contact' }}">{{ section.settings.contact_label | escape }}</a>
+      {%- endif -%}
+      <a href="{{ routes.root_url }}">{{ section.settings.domain_label | escape }}</a>
+      {%- if section.settings.show_policies -%}
+        {%- for policy in shop.policies -%}
+          <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Kona footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Little worlds for little hands. Made with care in India." },
+    { "type": "text", "id": "copyright_name", "label": "Copyright name", "default": "Kona" },
+    { "type": "text", "id": "instagram_handle", "label": "Instagram handle", "default": "kona_play" },
+    { "type": "page", "id": "contact_page", "label": "Contact page", "info": "Leave empty to use the page with handle \"contact\"." },
+    { "type": "text", "id": "contact_email", "label": "Contact email for the pre-launch page", "info": "Before launch the contact page is locked, so the Contact link opens this address. Leave empty to send people to the Instagram profile instead." },
+    { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Contact" },
+    { "type": "text", "id": "domain_label", "label": "Home link label", "default": "kona-store.com" },
+    { "type": "checkbox", "id": "show_policies", "label": "Show policy links (privacy, refunds, shipping, terms)", "info": "Off keeps the footer exactly as the original design. Turn on before taking payments.", "default": false }
+  ]
+}
+{% endschema %}

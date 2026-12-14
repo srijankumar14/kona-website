@@ -1,0 +1,33 @@
+<section class="kona-page vibe-modern">
+  <div class="kona-page__inner">
+    <div class="kona-page__header">
+      <span class="kona-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      <h1 class="kona-page__title">{{ blog.title | escape }}</h1>
+      <p class="kona-page__sub">{{ section.settings.sub | escape }}</p>
+    </div>
+    {%- paginate blog.articles by 9 -%}
+      {%- if blog.articles_size > 0 -%}
+        <div class="kona-blog__grid">
+          {%- for article in blog.articles -%}
+            {%- render 'kona-article-card', article: article, i: forloop.index0, blog_title: blog.title, show_image: section.settings.show_article_images -%}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}<nav class="kona-pagination" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+      {%- else -%}
+        <div class="kona-notice">{{ section.settings.empty_text | escape }} <a href="{{ routes.root_url }}#waitlist"><strong>{{ section.settings.empty_link | escape }}</strong></a></div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From the workshop" },
+    { "type": "text", "id": "sub", "label": "Subtitle", "default": "On play, craft, childhood, and the small things that matter most." },
+    { "type": "checkbox", "id": "show_article_images", "label": "Use each post's own image instead of the drawings", "default": false },
+    { "type": "text", "id": "empty_text", "label": "Text when there are no posts yet", "default": "The first workshop stories are on their way." },
+    { "type": "text", "id": "empty_link", "label": "Link text when there are no posts yet", "default": "Join the waitlist to hear first." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+<article class="kona-page vibe-modern">
+  <div class="kona-page__inner kona-page__inner--narrow">
+    <a class="kona-world-page__back" href="{{ blog.url }}">← {{ blog.title | escape }}</a>
+    <div class="kona-page__header">
+      {%- if article.tags.size > 0 -%}<span class="kona-eyebrow">{{ article.tags.first | escape }}</span>{%- endif -%}
+      <h1 class="kona-page__title">{{ article.title | escape }}</h1>
+      <p class="kona-article__meta">{{ article.published_at | date: '%B %Y' }}{% if section.settings.show_author %} · {{ article.author | escape }}{% endif %}</p>
+    </div>
+    {%- if article.image != blank -%}
+      <div class="kona-article__image">{{ article.image | image_url: width: 1400 | image_tag: alt: article.image.alt, loading: 'eager', widths: '700, 1000, 1400', sizes: '(min-width: 800px) 760px, 100vw' }}</div>
+    {%- endif -%}
+    <div class="kona-rte">{{ article.content }}</div>
+  </div>
+</article>
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true }
+  ]
+}
+{% endschema %}

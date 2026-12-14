@@ -1,0 +1,19 @@
+{%- comment -%}
+  "Play that comes alive" (How it works). This section exists in the original site's code
+  but is not on its live page, so it is switched off on the home page. Switch it on in the
+  theme editor to make the nav's "How It Works" link land here.
+{%- endcomment -%}
+<section id="play" class="kona-play vibe-modern">
+<div class="kona-corner-mark" aria-hidden="true">
+<img src="{{ 'kona-logo.png' | asset_url }}" alt=""/>
+</div><div class="kona-play__inner"><div class="kona-play__text"><span class="kona-eyebrow">{{ section.settings.eyebrow | escape }}</span><h2 class="kona-play__headline">From their little <span class="kona-underline-coral">corner</span><br/>to every <span class="kona-underline-teal">room</span> in the house.</h2><p class="kona-play__body">It starts quiet. Cross-legged in a patch of afternoon light, pieces spread out like a tiny universe. Then — something clicks. And the toy that lived in the corner goes running.</p></div><div class="kona-play__visual" aria-hidden="true"><div class="kona-play__frame kona-play__frame--a"><div class="kona-play__frame-label">the corner</div><div class="kona-play__scene kona-play__scene--corner"><div class="kona-play__window"></div><div class="kona-play__sunbeam"></div><div class="kona-play__kid kona-play__kid--sitting"><div class="kona-play__kid-body"></div><div class="kona-play__kid-head"></div></div><div class="kona-play__pieces"><span class="piece p1"></span><span class="piece p2"></span><span class="piece p3"></span><span class="piece p4"></span></div></div></div><div class="kona-play__arrow"><svg viewBox="0 0 80 20" fill="none"><path d="M2 10 Q 40 0 78 10" stroke="#1E1E1E" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"></path><path d="M70 5 L78 10 L70 15" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></div><div class="kona-play__frame kona-play__frame--b"><div class="kona-play__frame-label">the whole house</div><div class="kona-play__scene kona-play__scene--house"><div class="kona-play__hallway"></div><div class="kona-play__door kona-play__door--left"></div><div class="kona-play__door kona-play__door--right"></div><div class="kona-play__rug"></div><div class="kona-play__kid kona-play__kid--running"><div class="kona-play__kid-body"></div><div class="kona-play__kid-head"></div><div class="kona-play__kid-toy"></div><div class="kona-play__kid-trail"></div></div></div></div></div></div></section>
+
+{% schema %}
+{
+  "name": "Kona how it works",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "02 · Play that comes alive" }
+  ],
+  "presets": [{ "name": "Kona how it works" }]
+}
+{% endschema %}
